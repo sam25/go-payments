@@ -1,0 +1,20 @@
+version: "2"
+sql:
+  - engine: "postgresql"
+    # schema: sqlc reads all .up.sql files to understand the table structure.
+    schema: "internal/db/migrations/"
+    # queries: sqlc reads the annotated SQL queries to generate Go functions.
+    queries: "internal/db/queries/"
+    gen:
+      go:
+        package: "sqlc"
+        out: "internal/db/sqlc"
+        # emit_interface: generates the Querier interface — the Store interface
+        # in service/store.go will embed this to get all query methods for free.
+        emit_interface: true
+        # emit_json_tags: adds json:"field_name" to all generated model structs
+        # so they serialize correctly in API responses.
+        emit_json_tags: true
+        # sql_package: tells sqlc to generate code using pgx/v5 types (pgx.Row,
+        # pgx.Rows) rather than the older database/sql types.
+        sql_package: "pgx/v5"
